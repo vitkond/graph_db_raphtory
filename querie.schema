@@ -1,0 +1,102 @@
+// Get main part of the graph
+query($key: String, $offset: Int, $limit: Int){
+  graph(name: $key){
+    edges(filter:{
+      propertyHas: {
+        key: "object"
+        valueStr: "\"dispute\""
+      }
+      src: {
+        ne: ""
+      }
+    }){
+      page(offset: $offset, limit: $limit){
+        properties{
+          id: get(key: "id"){
+           asString
+          }
+          charge: get(key: "charge"){
+            asString
+          }
+        }
+        src{
+          name
+        }
+        dst{
+          name
+        }
+      }
+    }
+  }
+}
+
+// Get subscription
+query($key: String, $offset: Int, $limit: Int){
+  graph(name: $key){
+    edges(filter:{
+      propertyHas: {
+        key: "object"
+        valueStr: "\"subscription\""
+      }
+      propertyHas: {
+        key: "customer"
+        valueStr: "\"cus_QK97g7lyZlQXIu\""
+      }
+    }){
+      page(offset: $offset, limit: $limit){
+        properties{
+						id: get(key: "id"){
+             asString
+            }
+            customer: get(key: "customer"){
+              asString
+            }
+        }
+        src{
+        	name
+        }
+        dst{
+          name
+        }
+      }
+    }
+  }
+}
+
+// Get invoice with subscription
+query($key: String, $offset: Int, $limit: Int){
+  graph(name: $key){
+    edges(filter:{
+      propertyHas: {
+        key: "object"
+        valueStr: "\"invoice\""
+      }
+      src: {
+        eq: "cus_QK8zjqUZwo3ieV"
+      }
+    }){
+      page(offset: $offset, limit: $limit){
+        properties{
+						id: get(key: "id"){
+             asString
+            }
+            customer: get(key: "customer"){
+              asString
+            }
+            subscription: get(key: "subscription"){
+             asString
+           }
+        }
+        src{
+        	name
+        }
+        dst{
+          name
+        }
+      }
+    }
+  }
+}
+
+
+

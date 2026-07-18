@@ -1,0 +1,25 @@
+[package]
+name = "ai-store"
+version = "0.1.0"
+edition = "2021"
+
+
+[dependencies]
+storage = { path = "../storage" }
+config = { path = "../config" }
+commons = { path = "../commons" }
+dotenvy = "0.15"
+tracing-error = "0.2.0"
+tracing-subscriber = { version = "0.3.17", features = ["env-filter"] }
+menv = "0.2.7"
+raphtory-graphql = "0.9"
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true, features = ["log"] }
+base64 = { workspace = true }
+chrono = { workspace = true }
+raphtory = { workspace = true }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+regex = "1.10.3"

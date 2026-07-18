@@ -1,0 +1,194 @@
+[
+  {
+    "url": "https://stripe-raphtory-worker.safeapp.workers.dev/rough-payloads",
+    "auth": {
+      "username": "test",
+      "password": "stripe_ba_pass"
+    },
+    "nodes": [
+      {
+        "weight": 1,
+        "nodes": [
+          {}
+        ],
+        "regexp": "customer%"
+      },
+      {
+        "weight": 2,
+        "nodes": [
+          {},
+          {
+            "target": "payment_method_details",
+            "type": "payment_method",
+            "id": "id"
+          }
+        ],
+        "edges": [
+          {
+            "name": "charge-payment_methods",
+            "src": {
+              "target": "self",
+              "field": "id",
+              "primary": true
+            },
+            "dst": {
+              "target": "self",
+              "field": "payment_method",
+              "primary": true
+            },
+            "target": "payment_method_details",
+            "weight": 3
+          }
+        ],
+        "regexp": "order%"
+      },
+      {
+        "weight": 2,
+        "nodes": [
+          {}
+        ],
+        "regexp": "payment_intent%"
+      },
+      {
+        "weight": 2,
+        "nodes": [
+          {}
+        ],
+        "edges": [
+          {
+            "name": "customer-invoice",
+            "src": {
+              "target": "self",
+              "field": "customer"
+            },
+            "dst": {
+              "target": "self",
+              "field": "id"
+            },
+            "weight": 3
+          },
+          {
+            "name": "invoice-subscription",
+            "src": {
+              "target": "self",
+              "field": "id"
+            },
+            "dst": {
+              "target": "self",
+              "field": "subscription"
+            },
+            "weight": 3
+          }
+        ],
+        "regexp": "invoice%"
+      },
+      {
+        "weight": 2,
+        "nodes": [
+          {}
+        ],
+        "edges": [
+          {
+            "name": "customer-subscriptions",
+            "src": {
+              "target": "self",
+              "field": "customer"
+            },
+            "dst": {
+              "target": "self",
+              "field": "id"
+            },
+            "weight": 3
+          }
+        ],
+        "regexp": "subscription%"
+      },
+      {
+        "weight": 2,
+        "nodes": [
+          {}
+        ],
+        "edges": [
+          {
+            "name": "refund-payment_intent",
+            "src": {
+              "target": "self",
+              "field": "id"
+            },
+            "dst": {
+              "target": "self",
+              "field": "payment_intent"
+            },
+            "weight": 3
+          },
+          {
+            "name": "charge-refund",
+            "src": {
+              "target": "self",
+              "field": "charge"
+            },
+            "dst": {
+              "target": "self",
+              "field": "id"
+            },
+            "weight": 3
+          }
+        ],
+        "regexp": "refund%"
+      },
+      {
+        "weight": 2,
+        "nodes": [
+          {},
+          {
+            "target": "evidence",
+            "type": "Evidence",
+            "id": "id"
+          }
+        ],
+        "edges": [
+          {
+            "name": "dispute-customer",
+            "src": {
+              "target": "self",
+              "field": "id"
+            },
+            "dst": {
+              "target": "charge",
+              "field": "customer"
+            },
+            "weight": 3
+          },
+          {
+            "name": "dispute-charge",
+            "src": {
+              "target": "self",
+              "field": "id"
+            },
+            "dst": {
+              "target": "self",
+              "field": "charge"
+            },
+            "weight": 3
+          },
+          {
+            "name": "dispute-evidence",
+            "src": {
+              "target": "self",
+              "field": "id",
+              "primary": true
+            },
+            "dst": {
+              "target": "self",
+              "field": "id"
+            },
+            "target": "evidence",
+            "weight": 4
+          }
+        ],
+        "regexp": "dispute%"
+      }
+    ],
+    "edges": []
+  }
+]
